@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox alignment="CENTER" spacing="20.0" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="tn.esprit.controllers.SoinsDesAnimauxInfoController">
+    <padding>
+        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0"/>
+    </padding>
+
+    <Label text="Détails du Soin" style="-fx-font-size: 24px; -fx-font-weight: bold;"/>
+
+    <GridPane hgap="10" vgap="10">
+        <Label text="ID:" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+        <Label fx:id="lblId" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+
+        <Label text="Description:" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+        <Label fx:id="lblDescription" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+        <Label text="Date de début:" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+        <Label fx:id="lblStartDate" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+
+        <Label text="Durée:" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+        <Label fx:id="lblDuration" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+
+        <Label text="Animal:" GridPane.columnIndex="0" GridPane.rowIndex="4"/>
+        <Label fx:id="lblAnimal" GridPane.columnIndex="1" GridPane.rowIndex="4"/>
+    </GridPane>
+
+    <Button text="Retour" onAction="#retour"/>
+</VBox> 

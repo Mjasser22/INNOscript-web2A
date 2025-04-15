@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.image.Image?>
+
+<VBox alignment="CENTER" spacing="20.0" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="tn.esprit.controllers.AjouterPersonneController"
+      style="-fx-background-color: #f5f5f5;">
+    <padding>
+        <Insets bottom="30.0" left="30.0" right="30.0" top="30.0"/>
+    </padding>
+
+    <ImageView fitHeight="100.0" fitWidth="100.0" preserveRatio="true">
+        <Image url="@images/animal-logo.png"/>
+    </ImageView>
+
+    <Label text="Add New Animal" style="-fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+
+    <GridPane hgap="15" vgap="15" style="-fx-background-color: white; -fx-padding: 20; -fx-background-radius: 10;">
+        <columnConstraints>
+            <ColumnConstraints minWidth="100" prefWidth="120"/>
+            <ColumnConstraints minWidth="200" prefWidth="250"/>
+        </columnConstraints>
+
+        <Label text="Name:" GridPane.columnIndex="0" GridPane.rowIndex="0" 
+               style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #34495e;"/>
+        <TextField fx:id="txtFNom" GridPane.columnIndex="1" GridPane.rowIndex="0"
+                  style="-fx-background-radius: 5; -fx-border-radius: 5;"/>
+
+        <Label text="Species:" GridPane.columnIndex="0" GridPane.rowIndex="1"
+               style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #34495e;"/>
+        <VBox spacing="10" GridPane.columnIndex="1" GridPane.rowIndex="1">
+            <ComboBox fx:id="speciesComboBox" 
+                     style="-fx-background-radius: 5; -fx-border-radius: 5;"/>
+            <ImageView fx:id="speciesImageView" fitHeight="150" fitWidth="150" preserveRatio="true"/>
+        </VBox>
+
+        <Label text="Age:" GridPane.columnIndex="0" GridPane.rowIndex="2"
+               style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #34495e;"/>
+        <TextField fx:id="txtFAge" GridPane.columnIndex="1" GridPane.rowIndex="2"
+                  style="-fx-background-radius: 5; -fx-border-radius: 5;"/>
+
+        <Label text="Health Status:" GridPane.columnIndex="0" GridPane.rowIndex="3"
+               style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #34495e;"/>
+        <ComboBox fx:id="healthStatusComboBox" GridPane.columnIndex="1" GridPane.rowIndex="3"
+                  style="-fx-background-radius: 5; -fx-border-radius: 5;"/>
+    </GridPane>
+
+    <HBox spacing="15" alignment="CENTER">
+        <Button text="Save" onAction="#ajouterPerson" 
+                style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 5; -fx-padding: 10 20 10 20;"/>
+        <Button text="Cancel" onAction="#handleCancel"
+                style="-fx-background-color: #e74c3c; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 5; -fx-padding: 10 20 10 20;"/>
+    </HBox>
+</VBox>
