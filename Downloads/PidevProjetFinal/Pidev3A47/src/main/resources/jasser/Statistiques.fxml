@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.chart.PieChart?>
+
+<AnchorPane prefHeight="700.0" prefWidth="1200.0"
+            xmlns="http://javafx.com/javafx/8.0.171"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="tn.esprit.controllers.StatistiquesssController"
+            style="-fx-background-image: url('/images/back.png'); -fx-background-size: cover; -fx-background-position: center;"
+            stylesheets="@style.css">
+   <children>
+      <ImageView fitWidth="120" fitHeight="120" preserveRatio="true" AnchorPane.rightAnchor="20.0" AnchorPane.topAnchor="20.0">
+         <image>
+            <Image url="/images/logosabeel.png" />
+         </image>
+      </ImageView>
+
+      <VBox spacing="30" alignment="TOP_CENTER" AnchorPane.topAnchor="40.0" AnchorPane.leftAnchor="40.0" AnchorPane.rightAnchor="40.0">
+         <Label text="Statistiques des Animaux" style="-fx-font-size: 32px; -fx-font-weight: bold; -fx-text-fill: #34495e;" />
+
+         <PieChart fx:id="animalStatsChart" title="Répartition des espèces" prefWidth="600" prefHeight="400" />
+
+         <Button fx:id="btnRetour" text="Retour" styleClass="custom-button" onAction="#retour">
+            <!-- Adding an icon for the Retour button (adjust the path and size) -->
+            <graphic>
+               <ImageView fitWidth="18" fitHeight="18">
+
+
+               </ImageView>
+            </graphic>
+         </Button>
+
+         <Button fx:id="btnGlobalPDF" onAction="#genererPDFGlobal" text="Générer PDF Global" styleClass="custom-button">
+            <!-- Adding an icon for the PDF Generation button (adjust the path and size) -->
+            <graphic>
+               <ImageView fitWidth="18" fitHeight="18">
+
+               </ImageView>
+            </graphic>
+         </Button>
+      </VBox>
+   </children>
+</AnchorPane>

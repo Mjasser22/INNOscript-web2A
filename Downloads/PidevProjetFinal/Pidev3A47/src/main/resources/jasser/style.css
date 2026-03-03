@@ -1,0 +1,59 @@
+.custom-button {
+    -fx-background-color: linear-gradient(to bottom right, #e0f2f1, #c8e6c9); /* Softer green-blue blend */
+    -fx-text-fill: #2e7d32; /* Dark olive green text */
+    -fx-background-radius: 12;
+    -fx-padding: 12 20;
+    -fx-font-size: 14px;
+    -fx-font-weight: 600;
+    -fx-cursor: hand;
+    -fx-alignment: CENTER_LEFT;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.05), 2, 0, 0, 1);
+    -fx-pref-width: 200px;  /* Ensures consistent width */
+}
+
+.custom-button:hover {
+    -fx-background-color: linear-gradient(to bottom right, #c8e6c9, #a5d6a7);
+    -fx-text-fill: #1b5e20;
+}
+
+
+.custom-table {
+    -fx-background-color: #e8f5e9; /* Light green background */
+    -fx-border-color: #a5d6a7;
+    -fx-border-width: 2;
+    -fx-border-radius: 12;
+    -fx-background-radius: 12;
+    -fx-effect: dropshadow(three-pass-box, rgba(46, 125, 50, 0.2), 10, 0, 0, 2);
+    -fx-table-cell-border-color: transparent;
+    -fx-font-size: 14px;
+    -fx-text-fill: #2e7d32;
+}
+
+.table-view .column-header-background {
+    -fx-background-color: linear-gradient(to bottom, #a5d6a7, #81c784);
+    -fx-background-radius: 12 12 0 0;
+}
+
+.table-view .column-header,
+.table-view .filler {
+    -fx-size: 30px;
+    -fx-border-color: transparent;
+}
+
+.table-view .table-row-cell {
+    -fx-background-color: #f1f8e9;
+    -fx-border-color: transparent;
+    -fx-padding: 4;
+}
+
+.table-view .table-row-cell:filled:selected,
+.table-view .table-row-cell:focused:selected {
+    -fx-background-color: #c8e6c9;
+    -fx-text-fill: #1b5e20;
+}
+
+.table-view .table-cell {
+    -fx-alignment: CENTER;
+    -fx-text-fill: #33691e;
+    -fx-font-weight: 500;
+}

@@ -6,48 +6,45 @@
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.image.Image?>
 
-<VBox alignment="CENTER" spacing="20.0" xmlns:fx="http://javafx.com/fxml"
-      fx:controller="tn.esprit.controllers.AjouterAnimalController"
-      style="-fx-background-image: url('../images/animales.jpg'); -fx-background-size: cover; -fx-background-position: center;">
+<AnchorPane prefHeight="600.0" prefWidth="700.0" xmlns="http://javafx.com/javafx/8.0.171" xmlns:fx="http://javafx.com/fxml/1" fx:controller="tn.esprit.controllers.AjouterAnimalController"
+            style="-fx-background-image: url('/images/back.png'); -fx-background-size: cover; -fx-background-position: center;"
+            stylesheets="@style.css">
+
     <padding>
-        <Insets bottom="30.0" left="30.0" right="30.0" top="30.0"/>
+        <Insets top="40" right="40" bottom="40" left="40"/>
     </padding>
 
-    <VBox spacing="20" alignment="CENTER" style="-fx-background-color: rgba(255, 255, 255, 0.9); -fx-background-radius: 10; -fx-padding: 20;">
-        <Label text="Ajouter un Animal" style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+    <!-- Container for the form -->
+    <VBox spacing="25" alignment="CENTER"
+          style="-fx-background-color: rgba(255,255,255,0.93); -fx-background-radius: 12; -fx-padding: 30; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 10, 0, 0, 0);">
 
-        <GridPane hgap="15" vgap="15" style="-fx-background-color: white; -fx-padding: 20; -fx-background-radius: 10; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 10, 0, 0, 0);">
+        <!-- Title -->
+        <Label text="🐄 Ajouter un Animal" styleClass="form-title" />
+
+        <!-- Form fields -->
+        <GridPane hgap="20" vgap="20">
             <columnConstraints>
-                <ColumnConstraints minWidth="100" prefWidth="120"/>
-                <ColumnConstraints minWidth="200" prefWidth="250"/>
+                <ColumnConstraints minWidth="120" prefWidth="140"/>
+                <ColumnConstraints minWidth="220" prefWidth="260"/>
             </columnConstraints>
 
-            <Label text="Nom:" GridPane.columnIndex="0" GridPane.rowIndex="0" 
-                   style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #34495e;"/>
-            <TextField fx:id="txtFNom" GridPane.columnIndex="1" GridPane.rowIndex="0"
-                      style="-fx-background-radius: 5; -fx-border-radius: 5; -fx-border-color: #bdc3c7;"/>
+            <Label text="Nom :" GridPane.rowIndex="0" GridPane.columnIndex="0" styleClass="form-label"/>
+            <TextField fx:id="txtFNom" GridPane.rowIndex="0" GridPane.columnIndex="1" styleClass="form-field"/>
 
-            <Label text="Espèce:" GridPane.columnIndex="0" GridPane.rowIndex="1"
-                   style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #34495e;"/>
-            <ComboBox fx:id="speciesComboBox" GridPane.columnIndex="1" GridPane.rowIndex="1"
-                     style="-fx-background-radius: 5; -fx-border-radius: 5; -fx-border-color: #bdc3c7;"/>
+            <Label text="Espèce :" GridPane.rowIndex="1" GridPane.columnIndex="0" styleClass="form-label"/>
+            <ComboBox fx:id="speciesComboBox" GridPane.rowIndex="1" GridPane.columnIndex="1" styleClass="form-field"/>
 
-            <Label text="Âge:" GridPane.columnIndex="0" GridPane.rowIndex="2"
-                   style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #34495e;"/>
-            <TextField fx:id="txtFAge" GridPane.columnIndex="1" GridPane.rowIndex="2"
-                      style="-fx-background-radius: 5; -fx-border-radius: 5; -fx-border-color: #bdc3c7;"/>
+            <Label text="Âge :" GridPane.rowIndex="2" GridPane.columnIndex="0" styleClass="form-label"/>
+            <TextField fx:id="txtFAge" GridPane.rowIndex="2" GridPane.columnIndex="1" styleClass="form-field"/>
 
-            <Label text="État de santé:" GridPane.columnIndex="0" GridPane.rowIndex="3"
-                   style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #34495e;"/>
-            <ComboBox fx:id="healthStatusComboBox" GridPane.columnIndex="1" GridPane.rowIndex="3"
-                     style="-fx-background-radius: 5; -fx-border-radius: 5; -fx-border-color: #bdc3c7;"/>
+            <Label text="État de santé :" GridPane.rowIndex="3" GridPane.columnIndex="0" styleClass="form-label"/>
+            <ComboBox fx:id="healthStatusComboBox" GridPane.rowIndex="3" GridPane.columnIndex="1" styleClass="form-field"/>
         </GridPane>
 
-        <HBox spacing="10" alignment="CENTER">
-            <Button fx:id="btnAjouter" onAction="#ajouterAnimal" text="Ajouter" 
-                    style="-fx-background-color: #2ecc71; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 5; -fx-padding: 10 20 10 20;"/>
-            <Button fx:id="btnRetour" onAction="#retour" text="Retour" 
-                    style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 5; -fx-padding: 10 20 10 20;"/>
+        <!-- Buttons -->
+        <HBox spacing="20" alignment="CENTER">
+            <Button fx:id="btnAjouter" onAction="#ajouterAnimal" text="✅ Ajouter" styleClass="custom-button"/>
+            <Button fx:id="btnRetour" onAction="#retour" text="↩️ Retour" styleClass="custom-button"/>
         </HBox>
     </VBox>
-</VBox> 
+</AnchorPane>

@@ -1,49 +1,77 @@
 <?xml version="1.0" encoding="UTF-8"?>
-
-<?import javafx.scene.control.Button?>
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.control.TableColumn?>
-<?import javafx.scene.control.TableView?>
-<?import javafx.scene.layout.AnchorPane?>
-<?import javafx.scene.image.ImageView?>
-<?import javafx.scene.image.Image?>
-<?import javafx.scene.layout.VBox?>
 <?import javafx.geometry.Insets?>
-<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.*?>
 
-<AnchorPane prefHeight="600.0" prefWidth="800.0" xmlns="http://javafx.com/javafx/8.0.171" xmlns:fx="http://javafx.com/fxml/1" fx:controller="tn.esprit.controllers.AfficherAnimalController"
-            style="-fx-background-image: url('../images/animales.jpg'); -fx-background-size: cover; -fx-background-position: center;">
+<AnchorPane prefHeight="700.0" prefWidth="1200.0"
+            xmlns="http://javafx.com/javafx/8.0.171"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="tn.esprit.controllers.AfficherAnimalController"
+            style="-fx-background-image: url('images/back.png'); -fx-background-size: cover; -fx-background-position: center center; -fx-background-repeat: no-repeat;"
+            stylesheets="@style.css">
    <children>
-      <VBox spacing="20" alignment="CENTER" AnchorPane.topAnchor="0.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0"
-            style="-fx-background-color: rgba(255, 255, 255, 0.9);">
-         <padding>
-            <Insets top="20" right="20" bottom="20" left="20"/>
-         </padding>
-         
-         <Label text="Liste des Animaux" style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
-         
-         <TableView fx:id="tableAnimal" prefHeight="400.0" prefWidth="700.0" style="-fx-background-color: white; -fx-background-radius: 10; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 10, 0, 0, 0);">
-            <columns>
-               <TableColumn fx:id="colId" prefWidth="75.0" text="ID" style="-fx-alignment: CENTER;"/>
-               <TableColumn fx:id="colName" prefWidth="150.0" text="Nom" style="-fx-alignment: CENTER;"/>
-               <TableColumn fx:id="colSpecies" prefWidth="150.0" text="Espèce" style="-fx-alignment: CENTER;"/>
-               <TableColumn fx:id="colAge" prefWidth="75.0" text="Âge" style="-fx-alignment: CENTER;"/>
-               <TableColumn fx:id="colHealthStatus" prefWidth="150.0" text="État de santé" style="-fx-alignment: CENTER;"/>
-            </columns>
-         </TableView>
-         
-         <HBox alignment="CENTER" spacing="10.0">
-            <Button fx:id="btnAjouter" onAction="#ajouterAnimal" text="Ajouter un animal" 
-                    style="-fx-background-color: #2ecc71; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 5; -fx-padding: 10 20 10 20;"/>
-            <Button fx:id="btnModifier" onAction="#modifierAnimal" text="Modifier" 
-                    style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 5; -fx-padding: 10 20 10 20;"/>
-            <Button fx:id="btnSupprimer" onAction="#supprimerAnimal" text="Supprimer" 
-                    style="-fx-background-color: #e74c3c; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 5; -fx-padding: 10 20 10 20;"/>
-            <Button fx:id="btnInfo" onAction="#voirDetails" text="Informations" 
-                    style="-fx-background-color: #9b59b6; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 5; -fx-padding: 10 20 10 20;"/>
-            <Button fx:id="btnVoirSoins" onAction="#voirSoins" text="Voir les soins" 
-                    style="-fx-background-color: #9b59b6; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 5; -fx-padding: 10 20 10 20;"/>
-         </HBox>
-      </VBox>
+      <HBox spacing="0" AnchorPane.topAnchor="0.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0">
+
+         <!-- Sidebar Menu -->
+         <VBox spacing="10" alignment="TOP_LEFT" prefWidth="250"
+               style="-fx-background-color: #f0f8e1; -fx-padding: 20;">
+            <ImageView fitWidth="100" fitHeight="100" preserveRatio="true">
+               <image>
+                  <Image url="/images/logosabeel.png" />
+               </image>
+            </ImageView>
+            <Label text="SABEEL" style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #2f4f1e;" />
+
+            <Button fx:id="btnAjouter" text="🐄 Ajouter un animal" onAction="#ajouterAnimal" styleClass="custom-button" />
+            <Button fx:id="btnModifier" text="✏️ Modifier" onAction="#modifierAnimal" styleClass="custom-button" />
+            <Button fx:id="btnSupprimer" text="🗑️ Supprimer" onAction="#supprimerAnimal" styleClass="custom-button" />
+            <Button fx:id="btnInfo" text="ℹ️ Informations" onAction="#voirDetails" styleClass="custom-button" />
+            <Button fx:id="btnStat" text="Stat" onAction="#ouvrirStatistiques" styleClass="custom-button" />
+            <Button fx:id="btnGlobalPDF" text="Générer PDF Global" onAction="#genererPDFGlobal" styleClass="custom-button" />
+            <Button fx:id="btnTableSoins" text="Table Soins des Animaux" onAction="#ouvrirTableSoins" styleClass="custom-button" />
+
+         </VBox>
+
+         <!-- Main Content Area -->
+         <VBox spacing="20" alignment="TOP_CENTER" HBox.hgrow="ALWAYS"
+               style="-fx-background-image: url('images/back.png');
+             -fx-background-size: cover;
+             -fx-background-repeat: no-repeat;
+             -fx-background-position: center center;
+             -fx-padding: 30;
+             -fx-background-radius: 15;">
+
+            <Label text="📋 Liste des Animaux"
+                   style="-fx-font-size: 22px;
+                  -fx-font-weight: bold;
+                  -fx-text-fill: #2e7d32;
+                  -fx-effect: dropshadow(one-pass-box, rgba(0,0,0,0.2), 2, 0, 0, 2);" />
+
+            <!-- Add search bar and button above the TableView -->
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <TextField fx:id="txtRecherche" promptText="Rechercher par nom..." />
+                <Button fx:id="btnRecherche" text="Rechercher" onAction="#rechercherAnimal" styleClass="custom-button" />
+            </HBox>
+
+            <TableView
+                    fx:id="tableAnimal" prefHeight="550.0" maxWidth="620"
+                       style="-fx-background-color: rgba(255, 255, 255, 0.95);
+                      -fx-border-color: #8bc34a;
+                      -fx-border-width: 2;
+                      -fx-background-radius: 10;
+                      -fx-border-radius: 10;
+                      -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 10, 0, 0, 0);">
+               <columns>
+                  <TableColumn fx:id="colId" text="🆔 ID" prefWidth="50.0"/>
+                  <TableColumn fx:id="colName" text="🌾 Nom" prefWidth="150.0"/>
+                  <TableColumn fx:id="colSpecies" text="🐐 Espèce" prefWidth="150.0"/>
+                  <TableColumn fx:id="colAge" text="📆 Âge (Years)" prefWidth="100.0"/>
+                  <TableColumn fx:id="colHealthStatus" text="💊 État de santé" prefWidth="200.0"/>
+               </columns>
+            </TableView>
+         </VBox>
+      </HBox>
    </children>
-</AnchorPane> 
+</AnchorPane>

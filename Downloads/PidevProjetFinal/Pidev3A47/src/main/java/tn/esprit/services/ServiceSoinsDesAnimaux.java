@@ -3,6 +3,10 @@ package tn.esprit.services;
 import tn.esprit.entities.SoinsDesAnimaux;
 import tn.esprit.entities.Animal;
 import tn.esprit.utils.MyDataBase;
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.TypedQuery;
+import tn.esprit.entities.Soin;
+import tn.esprit.utils.MyConnection;
 
 import java.sql.*;
 import java.util.ArrayList;
@@ -135,5 +139,32 @@ public class ServiceSoinsDesAnimaux {
             }
         }
         return null;
+    }
+
+    public List<Soin> getSoinsByAnimal(Long animalId) {
+        List<Soin> soins = new ArrayList<>();
+        String req = "SELECT s FROM Soin s WHERE s.animal.id = :animalId";
+        try {
+            EntityManager em = MyConnection.getInstance().getEntityManager();
+            TypedQuery<Soin> query = em.createQuery(req, Soin.class);
+            query.setParameter("animalId", animalId);
+            soins = query.getResultList();
+        } catch (Exception e) {
+            System.err.println("Erreur lors de la récupération des soins : " + e.getMessage());
+        }
+        return soins;
+    }
+
+    public List<Soin> afficherAllSoins() {
+        List<Soin> soins = new ArrayList<>();
+        String req = "SELECT s FROM Soin s";
+        try {
+            EntityManager em = MyConnection.getInstance().getEntityManager();
+            TypedQuery<Soin> query = em.createQuery(req, Soin.class);
+            soins = query.getResultList();
+        } catch (Exception e) {
+            System.err.println("Erreur lors de la récupération de tous les soins : " + e.getMessage());
+        }
+        return soins;
     }
 } 

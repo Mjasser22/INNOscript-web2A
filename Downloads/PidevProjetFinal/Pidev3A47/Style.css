@@ -1,0 +1,26 @@
+.custom-button {
+    -fx-background-color: linear-gradient( to bottom right, #6dd5ed, #2193b0);
+    -fx-text-fill: green;
+    -fx-background-radius: 30;
+    -fx-padding: 8 20;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.2), 5, 0, 0, 1);
+
+    -fx-graphic-position: LEFT; /* Position the icon to the left of the text */
+    -fx-spacing: 10px; /* Space between the icon and text */
+}
+
+.custom-button:hover {
+    -fx-background-color: linear-gradient(to bottom right, #2193b0, #6dd5ed);
+}
+
+.custom-table {
+    -fx-background-color: transparent ;
+    -fx-background-radius: 15;
+    -fx-border-color: transparent;
+    -fx-border-radius: 15;
+    -fx-effect: dropshadow(three-pass-box, transparent, 10, 0, 0, 0);
+    -fx-table-cell-border-color: transparent;
+}

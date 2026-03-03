@@ -24,7 +24,7 @@ public class MyDataBase {
             // Créer les tables
             createTable();
         } catch (ClassNotFoundException e) {
-            showError("Erreur de driver", "Le driver MySQL n'a pas été trouvé. Vérifiez que la dépendance mysql-connector-java est présente dans votre pom.xml.");
+            System.err.println("Erreur de driver: Le driver MySQL n'a pas été trouvé. Vérifiez que la dépendance mysql-connector-java est présente dans votre pom.xml.");
         } catch (SQLException e) {
             // Essayer de créer la base de données si elle n'existe pas
             try {
@@ -41,7 +41,7 @@ public class MyDataBase {
                 // Créer les tables
                 createTable();
             } catch (SQLException ex) {
-                showError("Erreur de connexion", "Impossible de se connecter à la base de données: " + ex.getMessage() + 
+                System.err.println("Erreur de connexion: Impossible de se connecter à la base de données: " + ex.getMessage() + 
                          "\nVérifiez que MySQL est installé et en cours d'exécution.");
             }
         }
@@ -84,7 +84,7 @@ public class MyDataBase {
             System.out.println("Table 'soins_des_animaux' créée ou déjà existante");
 
         } catch (SQLException e) {
-            showError("Erreur de création des tables", "Impossible de créer les tables: " + e.getMessage());
+            System.err.println("Erreur de création des tables: Impossible de créer les tables: " + e.getMessage());
         }
     }
     

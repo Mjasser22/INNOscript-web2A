@@ -5,7 +5,6 @@ import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.control.Label;
-import javafx.scene.control.Button;
 import tn.esprit.entities.SoinsDesAnimaux;
 
 import java.io.IOException;
@@ -28,9 +27,6 @@ public class SoinsDesAnimauxInfoController {
     @FXML
     private Label lblAnimal;
     
-    @FXML
-    private Label lblAnimalSpecies;
-    
     private final DateTimeFormatter dateFormatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
     
     public void setSoins(SoinsDesAnimaux soins) {
@@ -39,7 +35,6 @@ public class SoinsDesAnimauxInfoController {
         lblStartDate.setText(soins.getStartDate().format(dateFormatter));
         lblDuration.setText(soins.getDuration() + " jours");
         lblAnimal.setText(soins.getAnimal().getName());
-        lblAnimalSpecies.setText(soins.getAnimal().getSpecies().toString());
     }
     
     @FXML

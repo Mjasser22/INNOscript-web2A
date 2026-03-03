@@ -8,11 +8,12 @@ import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
 import javafx.scene.Parent;
 import javafx.scene.control.*;
-import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.scene.control.cell.PropertyValueFactory; 
 import tn.esprit.entities.Animal;
 import tn.esprit.entities.SoinsDesAnimaux;
 import tn.esprit.services.ServiceAnimal;
 import tn.esprit.services.ServiceSoinsDesAnimaux;
+import javafx.scene.control.ListCell;
 
 import java.io.IOException;
 import java.net.URL;
@@ -50,20 +51,19 @@ public class AjouterSoinsDesAnimauxController implements Initializable {
     public void initialize(URL url, ResourceBundle rb) {
         System.out.println("Initialisation du contrôleur AjouterSoinsDesAnimauxController...");
         animalList = FXCollections.observableArrayList();
-        
+        boolean hasAnimals = false;
         try {
             System.out.println("Chargement des animaux depuis la base de données...");
             List<Animal> animals = serviceAnimal.afficher();
-            
             if (animals.isEmpty()) {
                 System.out.println("Aucun animal trouvé dans la base de données");
                 showError("Attention", "Aucun animal trouvé dans la base de données. Veuillez d'abord ajouter des animaux.");
+                btnAjouter.setDisable(true);
             } else {
+                hasAnimals = true;
                 System.out.println(animals.size() + " animaux chargés avec succès");
                 animalList.addAll(animals);
                 comboAnimal.setItems(animalList);
-                
-                // Custom cell factory to display animal name
                 comboAnimal.setCellFactory(lv -> new ListCell<Animal>() {
                     @Override
                     protected void updateItem(Animal item, boolean empty) {
@@ -71,8 +71,6 @@ public class AjouterSoinsDesAnimauxController implements Initializable {
                         setText(empty ? "" : item.getName() + " (" + item.getSpecies() + ")");
                     }
                 });
-                
-                // Custom button cell to display animal name
                 comboAnimal.setButtonCell(new ListCell<Animal>() {
                     @Override
                     protected void updateItem(Animal item, boolean empty) {
@@ -81,29 +79,24 @@ public class AjouterSoinsDesAnimauxController implements Initializable {
                     }
                 });
             }
-            
-            // Set today's date as default
             datePicker.setValue(LocalDate.now());
-            System.out.println("Date par défaut définie: " + LocalDate.now());
-            
-            // Add input validation for duration
             txtDuration.textProperty().addListener((observable, oldValue, newValue) -> {
                 if (!newValue.matches("\\d*")) {
                     txtDuration.setText(newValue.replaceAll("[^\\d]", ""));
                 }
             });
-            System.out.println("Validation de la durée configurée");
-            
         } catch (SQLException e) {
             System.err.println("Erreur SQL lors du chargement des animaux: " + e.getMessage());
             e.printStackTrace();
             showError("Erreur de base de données", "Erreur lors du chargement des animaux: " + e.getMessage() + "\nVérifiez que la base de données est accessible.");
+            btnAjouter.setDisable(true);
         } catch (Exception e) {
             System.err.println("Erreur inattendue lors de l'initialisation: " + e.getMessage());
             e.printStackTrace();
             showError("Erreur d'initialisation", "Une erreur inattendue s'est produite: " + e.getMessage());
+            btnAjouter.setDisable(true);
         }
-        
+        btnAjouter.setDisable(!hasAnimals);
         System.out.println("Initialisation du contrôleur terminée");
     }
     
@@ -120,20 +113,24 @@ public class AjouterSoinsDesAnimauxController implements Initializable {
     
     @FXML
     public void ajouterSoins(ActionEvent actionEvent) {
+        // DEBUG: Show popup to confirm method is called
+        Alert debugAlert = new Alert(Alert.AlertType.INFORMATION);
+        debugAlert.setTitle("DEBUG");
+        debugAlert.setHeaderText(null);
+        debugAlert.setContentText("ajouterSoins called!");
+        debugAlert.showAndWait();
         try {
             System.out.println("Tentative d'ajout/modification d'un soin...");
-            
+            // DEBUG: Print selected animal
+            System.out.println("Selected animal: " + comboAnimal.getValue());
             if (validateInput()) {
                 System.out.println("Validation des données réussie");
-                
                 SoinsDesAnimaux soins = new SoinsDesAnimaux();
                 soins.setDescription(txtDescription.getText());
                 soins.setStartDate(datePicker.getValue());
                 soins.setDuration(Integer.parseInt(txtDuration.getText()));
                 soins.setAnimal(comboAnimal.getValue());
-                
                 System.out.println("Données du soin préparées: " + soins);
-                
                 if (soinsAModifier == null) {
                     System.out.println("Ajout d'un nouveau soin...");
                     serviceSoins.ajouter(soins);
@@ -146,7 +143,6 @@ public class AjouterSoinsDesAnimauxController implements Initializable {
                     System.out.println("Soin modifié avec succès");
                     showSuccess("Soin modifié avec succès");
                 }
-                
                 retour(actionEvent);
             } else {
                 System.out.println("Validation des données échouée");
